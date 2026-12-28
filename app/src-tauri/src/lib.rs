@@ -178,6 +178,9 @@ fn preview_face(state: State<AppState>, face: Face) -> Result<String, String> {
             let s = duration.unwrap_or(0);
             LiveData::Lamp { text: format!("{}:{:02}", s / 60, s % 60), caption: Some("Timer".into()), lit: None }
         }
+        Widget::NetworkSpeed => LiveData::Text { text: "↓12M".into(), caption: Some("↑1.2M".into()) },
+        Widget::Ping { .. } => LiveData::Lamp { text: "23ms".into(), caption: Some("Ping".into()), lit: None },
+        Widget::Weather { fahrenheit, .. } => LiveData::Text { text: if *fahrenheit { "54°" } else { "12°" }.into(), caption: Some("Cloudy".into()) },
         Widget::NowPlaying => LiveData::Media { title: "Song title".into(), artist: "Artist".into(), art: None },
         Widget::AgentSession { slot, provider, .. } => LiveData::Text {
             text: format!("Session {}", u16::from(*slot) + 1),

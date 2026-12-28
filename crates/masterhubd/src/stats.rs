@@ -25,6 +25,7 @@ mod windows;
 #[cfg_attr(all(test, target_os = "linux"), derive(Default))]
 pub struct Stats {
     cpu_prev: Option<(u64, u64)>,
+    net: crate::netspeed::NetSpeed,
     nvml: Option<Nvml>,
     #[cfg(target_os = "linux")]
     cpu_temp_path: Option<PathBuf>,
@@ -50,6 +51,7 @@ impl Stats {
         }
         Self {
             cpu_prev: None,
+            net: Default::default(),
             nvml,
             #[cfg(target_os = "linux")]
             cpu_temp_path: find_cpu_temp(),
@@ -118,6 +120,9 @@ impl Stats {
             Widget::ClaudeSession { .. } | Widget::AgentSession { .. } | Widget::Timer { .. } => return None,
             Widget::Obs { show, name } => crate::obs::live(*show, name.as_deref()),
             Widget::HomeAssistant { entity } => crate::homeassistant::live(entity),
+            Widget::NetworkSpeed => self.net.sample()?,
+            Widget::Ping { host } => crate::ping::live(host.as_deref()),
+            Widget::Weather { location, fahrenheit } => crate::weather::live(location, *fahrenheit),
         })
     }
 

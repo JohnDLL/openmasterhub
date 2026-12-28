@@ -387,3 +387,10 @@ Protocol documentation: [`docs/PROTOCOL.md`](docs/PROTOCOL.md) (verified on hard
 - Contributing, including a first pull request: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - Releases and the AUR package are built by CI; see [`docs/RELEASING.md`](docs/RELEASING.md).
 - What comes next: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+## Extra widgets
+
+- `network_speed`: download and upload of the physical adapters (Linux and Windows).
+- `ping`: TCP connect time to `host` (default `1.1.1.1:443`).
+- `weather`: current conditions for `location`, from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0,
+  free for non-commercial use). The location is sent to Open-Meteo.

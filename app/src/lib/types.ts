@@ -159,6 +159,9 @@ export type Widget = (
   /** Stopwatch, or with `duration` (seconds) a countdown (capability `timer`). */
   | { kind: 'timer'; name?: string; duration?: number }
   | { kind: 'homeassistant'; entity: string }
+  | { kind: 'network_speed' }
+  | { kind: 'ping'; host?: string }
+  | { kind: 'weather'; location: string; fahrenheit?: boolean }
 ) & { refresh?: number };
 
 export type ImageFit = 'fit' | 'fill' | 'center';

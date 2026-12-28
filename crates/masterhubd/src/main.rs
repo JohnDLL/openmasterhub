@@ -15,12 +15,15 @@ mod ipc;
 mod keyboard;
 mod mcp;
 mod media;
+mod netspeed;
 mod obs;
+mod ping;
 mod resume;
 mod setups;
 mod state;
 mod stats;
 mod surface;
+mod weather;
 mod worker;
 
 use std::path::PathBuf;

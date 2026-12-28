@@ -43,6 +43,7 @@
 #                                   position = { entity, level }, call = { service, entity, data }
 #                                   (docs/HOMEASSISTANT.md)
 #
+# network_speed, ping (host = "1.1.1.1:443"), weather (location = "London", fahrenheit = true),
 # Widgets (key or dial face): { kind = "clock", format = "%H:%M" }, cpu_usage, cpu_temp,
 #   ram_usage, gpu_usage, gpu_temp, volume, now_playing, and { kind = "claude_session", slot = 0 }
 #   (an open Claude Code session, in [status] sort order: its name and status; see docs/CLAUDE_CODE.md).

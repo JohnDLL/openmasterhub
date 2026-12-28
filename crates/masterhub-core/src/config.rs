@@ -1005,10 +1005,24 @@ pub enum Widget {
     /// value with its unit. The caption is the entity's friendly name.
     #[serde(rename = "homeassistant")]
     HomeAssistant { entity: String },
+    /// Download and upload speed of the physical network adapters (Linux and Windows).
+    NetworkSpeed,
+    /// Time to open a TCP connection to `host` (`name` or `name:port`, default `1.1.1.1:443`).
+    Ping {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        host: Option<String>,
+    },
+    /// Current weather from Open-Meteo. `location`: a city name, or `latitude,longitude`.
+    Weather {
+        #[serde(default)]
+        location: String,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        fahrenheit: bool,
+    },
 }
 
 impl Widget {
-    pub const ALL: [Widget; 13] = [
+    pub const ALL: [Widget; 16] = [
         Widget::Clock { format: None },
         Widget::CpuUsage,
         Widget::CpuTemp,
@@ -1022,6 +1036,9 @@ impl Widget {
         Widget::Obs { show: ObsShow::Scene, name: None },
         Widget::Timer { name: None, duration: None },
         Widget::HomeAssistant { entity: String::new() },
+        Widget::NetworkSpeed,
+        Widget::Ping { host: None },
+        Widget::Weather { location: String::new(), fahrenheit: false },
     ];
 
     pub fn title(&self) -> &'static str {
@@ -1039,6 +1056,9 @@ impl Widget {
             Self::Obs { .. } => "OBS",
             Self::Timer { .. } => "Timer",
             Self::HomeAssistant { .. } => "Home Assistant",
+            Self::NetworkSpeed => "Network speed",
+            Self::Ping { .. } => "Ping",
+            Self::Weather { .. } => "Weather",
         }
     }
 }

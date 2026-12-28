@@ -95,7 +95,7 @@
         return;
       }
       const refresh = f.widget?.refresh ? { refresh: f.widget.refresh } : {};
-      f.widget = kind === 'obs' ? { kind, show: 'scene', ...refresh } : kind === 'homeassistant' ? { kind, entity: '', ...refresh } : { kind, ...refresh };
+      f.widget = kind === 'obs' ? { kind, show: 'scene', ...refresh } : kind === 'homeassistant' ? { kind, entity: '', ...refresh } : kind === 'weather' ? { kind, location: '', ...refresh } : { kind, ...refresh };
     });
   }
 
@@ -195,6 +195,13 @@
         {/if}
         {#if w.kind === 'clock'}
           <TextField label="Format" mono size="sm" value={w.format ?? ''} placeholder="%H:%M" onchange={(e) => { const v = e.currentTarget.value.trim(); onchange((f) => (f.widget = { ...f.widget!, kind: 'clock', format: v || undefined } as Widget)); }} />
+        {:else if w.kind === 'ping'}
+          <TextField label="Host" mono size="sm" value={w.host ?? ''} placeholder="1.1.1.1:443" onchange={(e) => { const v = e.currentTarget.value.trim(); onchange((f) => (f.widget = { ...f.widget!, kind: 'ping', host: v || undefined } as Widget)); }} />
+          <Hint>The time to open a TCP connection, not an ICMP ping. Turns red at 150 ms or when unreachable.</Hint>
+        {:else if w.kind === 'weather'}
+          <TextField label="Location" size="sm" value={w.location ?? ''} placeholder="City, or 40.7,-74.0" onchange={(e) => { const v = e.currentTarget.value.trim(); onchange((f) => (f.widget = { ...f.widget!, kind: 'weather', location: v } as Widget)); }} />
+          <ToggleRow label="Fahrenheit" checked={!!w.fahrenheit} onchange={(v) => onchange((f) => (f.widget = { ...f.widget!, kind: 'weather', fahrenheit: v || undefined } as Widget))} />
+          <Hint>Weather data by Open-Meteo.com.</Hint>
         {:else if w.kind === 'agent_session'}
           {#if sessionSources}
             <AgentSessionEditor widget={w} control={face} {round} onchange={(widget) => onchange((f) => (f.widget = widget))} />
