@@ -1045,7 +1045,10 @@ fn face_and(actions: &[(&str, Value)]) -> Map<String, Value> {
             "type": "object",
             "description": "Live data drawn on the face",
             "properties": {
-                "kind": { "type": "string", "enum": ["clock", "cpu_usage", "cpu_temp", "ram_usage", "gpu_usage", "gpu_temp", "volume", "now_playing", "claude_session", "agent_session", "obs", "timer", "homeassistant"] },
+                "kind": { "type": "string", "enum": ["clock", "cpu_usage", "cpu_temp", "ram_usage", "gpu_usage", "gpu_temp", "volume", "now_playing", "claude_session", "agent_session", "obs", "timer", "homeassistant", "network_speed", "ping", "weather"] },
+                "host": { "type": "string", "description": "ping: host or host:port, default 1.1.1.1:443" },
+                "location": { "type": "string", "description": "weather: city name or latitude,longitude" },
+                "fahrenheit": { "type": "boolean", "description": "weather: degrees Fahrenheit" },
                 "format": { "type": "string", "description": "clock: strftime format, default %H:%M" },
                 "slot": { "type": "integer", "minimum": 0, "maximum": 255, "description": "Session slot, 0 = first" },
                 "provider": { "type": "string" },
